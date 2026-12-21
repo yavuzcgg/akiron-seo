@@ -23,7 +23,7 @@ Phase 2 focuses on detailed SEO issue scoring, extracted meta tag display, actio
 
 ### 1. Run Audit & View Detailed Report Modal
 1. Open **[http://localhost:3000/dashboard](http://localhost:3000/dashboard)**.
-2. In the **Registered Websites** list, click **`⚡ Run Audit`** next to any site (e.g. `b2bmotoyildirim.com`).
+2. In the **Registered Websites** list, click **`⚡ Run Audit`** next to any site (e.g. `example.com`).
 3. Once the crawl finishes, click the **`📊 Report`** button (or click **`View Report Modal ↓`** in the green banner).
 4. The **SEO Audit Report Modal** will pop up with:
    - **Score Badge**: Overall score (e.g. `92/100`).

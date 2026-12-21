@@ -147,7 +147,7 @@ Yanıtı sadece geçerli aşağıdaki JSON formatında ver, ekstra metin ekleme:
         return new AiSeoRecommendationDto(
             OptimizedTitle: $"{brandName} | Kaliteli Ürünler & Resmi Satış Mağazası",
             OptimizedMetaDescription: $"{brandName} ile en yeni ürün gruplarını keşfedin. Hızlı kargo, uygun fiyat avantajı ve %100 güvenli online alışveriş imkanı.",
-            TargetKeywords: new List<string> { brandName.ToLower(), "online sipariş", "en uygun fiyatlar", "motosiklet parçaları" },
+            TargetKeywords: new List<string> { brandName.ToLower(), "online sipariş", "en uygun fiyatlar", "ürün kataloğu" },
             ActionableTips: new List<string>
             {
                 "Başlık etiketini 30-60 karakter aralığında tutarak marka ve anahtar kelimenizi birleştirin.",

@@ -28,6 +28,6 @@ Phase 3 focuses on automated keyword rank position tracking, historical rank del
 
 1. Open **[http://localhost:3000/dashboard](http://localhost:3000/dashboard)**.
 2. In the **Registered Websites** list, locate the **Keyword Rank Tracker** card under your site.
-3. Type a keyword (e.g. `"motosiklet kaskı"` or `"motosiklet yedek parça"`) and click **`+ Track`**.
+3. Type a keyword (e.g. `"running shoes"` or `"trail running gear"`) and click **`+ Track`**.
 4. The keyword will appear in the table. Click **`⚡ Check Rank`** to trigger a position check.
 5. Observe the live rank position badge (e.g. **#3 ↑2**) and updated URL details!

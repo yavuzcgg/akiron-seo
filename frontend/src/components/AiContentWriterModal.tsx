@@ -115,7 +115,7 @@ export default function AiContentWriterModal({
                 <input
                   id={`content-keyword-${websiteId}`}
                   type="text"
-                  placeholder="e.g. lightweight touring helmets"
+                  placeholder="e.g. lightweight running shoes"
                   value={keyword}
                   onChange={(e) => setKeyword(e.target.value)}
                   required

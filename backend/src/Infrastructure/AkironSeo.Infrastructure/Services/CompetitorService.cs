@@ -38,10 +38,10 @@ public class CompetitorService : ICompetitorService
 
         var missingKeywords = new List<KeywordOpportunityDto>
         {
-            new("motosiklet kask çeşitleri", 2, 14, 18500, "Orta"),
-            new("toptan oto ve moto yedek parça", 1, 0, 12400, "Yüksek"),
-            new("pamukova motor servisi ve bakım", 3, 22, 5400, "Düşük"),
-            new("orijinal motosiklet ekipmanları", 4, 18, 9800, "Orta")
+            new("running shoes", 2, 14, 18500, "Orta"),
+            new("wholesale sportswear", 1, 0, 12400, "Yüksek"),
+            new("shoe size guide", 3, 22, 5400, "Düşük"),
+            new("trail running gear", 4, 18, 9800, "Orta")
         };
 
         return new CompetitorGapResultDto(
@@ -59,11 +59,11 @@ public class CompetitorService : ICompetitorService
         var website = await _dbContext.Websites
             .FirstOrDefaultAsync(w => w.Id == websiteId && w.TenantId == tenantId, cancellationToken);
 
-        var domain = website?.DomainUrl ?? "b2bmotoyildirim.com";
+        var domain = website?.DomainUrl ?? "example.com";
 
         return new List<CompetitorGapResultDto>
         {
-            await AnalyzeCompetitorGapAsync(websiteId, tenantId, "yamaha-motor.com.tr", cancellationToken)
+            await AnalyzeCompetitorGapAsync(websiteId, tenantId, "competitor.example", cancellationToken)
         };
     }
 }

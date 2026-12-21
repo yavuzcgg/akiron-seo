@@ -31,5 +31,5 @@ Phase 4 focuses on Generative Engine Optimization (GEO), measuring and optimizin
 2. In the **Registered Websites** list, locate the **🤖 AI Share of Voice & Citation Intelligence** card under your site.
 3. Observe the **AI Share of Voice** score badge (e.g. `75%`).
 4. Review the **AI Search Engine Citation Status** matrix for ChatGPT, Perplexity, Claude, and Gemini.
-5. In the **Prompt Intelligence Tester** input, type a custom query (e.g. *"Motosiklet yedek parça nereden alınır?"*) and click **`⚡ Analyze Prompt`**.
+5. In the **Prompt Intelligence Tester** input, type a custom query (e.g. *"Where can I buy durable running shoes?"*) and click **`⚡ Analyze Prompt`**.
 6. Observe live AI citation results and actionable GEO optimization steps!
