@@ -18,8 +18,8 @@ question. Akiron SEO measures both, and turns the gaps into content work.
 > authentication, quota accounting, persistence) is implemented and integration-tested.
 > Several product-facing analytics features currently return **simulated data** rather
 > than live third-party API results, and are explicitly marked as such in
-> [Feature status](#feature-status). There is no billing integration and no background
-> job runner yet. Do not deploy this against real customer data.
+> [Feature status](#feature-status). There is no billing integration yet, and background
+> jobs run inside the API process. Do not deploy this against real customer data.
 
 ---
 
@@ -76,7 +76,7 @@ flowchart TB
     end
 
     PG[("PostgreSQL 16<br/><i>23 tables · jsonb</i>")]
-    ENGINES["AI engines<br/><i>Perplexity · Gemini</i>"]
+    ENGINES["AI engines<br/><i>Perplexity · Gemini<br/>ChatGPT · Claude</i>"]
     SITES["Tenant websites<br/><i>crawl targets</i>"]
 
     Browser -->|"HttpOnly cookies"| MW
@@ -208,24 +208,18 @@ This seed is skipped in every other environment, so a deployment has no default 
 
 ## Screenshots
 
-<!--
-  TODO: capture and commit to docs/screenshots/, then uncomment the images below.
-  Suggested captures (log in as the seeded SuperAdmin, add one real website first):
-    1. dashboard.png       — website list with audit score + the GEO / keyword / competitor cards
-    2. audit-report.png    — AuditDetailsModal showing parsed meta tags and score breakdown
-    3. geo-intelligence.png— GeoIntelligenceCard citation matrix across engines
-    4. admin-panel.png     — SuperAdmin tenant list with quota controls
-    5. executive-report.png— the generated printable HTML report
+Captured from a local run with a real audit of [yavuzcelik.com](https://yavuzcelik.com).
 
-  ![Dashboard](docs/screenshots/dashboard.png)
-  ![Audit report](docs/screenshots/audit-report.png)
-  ![GEO intelligence](docs/screenshots/geo-intelligence.png)
-  ![Admin panel](docs/screenshots/admin-panel.png)
--->
+![Dashboard with the website list, token quota and provider key settings](docs/screenshots/dashboard.png)
 
-_Screenshots are not committed yet._ The UI is a Next.js dashboard with working light and
-dark themes, covering website management, SEO audits, GEO citation tracking, an AI content
-writer, and a SuperAdmin tenant panel. It is built on a small design system — CSS-token
+| Audit report (dark theme) | AI citation tracking |
+| --- | --- |
+| ![Audit report with score, meta tags and headings](docs/screenshots/audit-report.png) | ![Citation status per AI engine](docs/screenshots/geo-intelligence.png) |
+
+No provider keys were configured for the citation screenshot, so the engines show
+**Not measured** instead of an invented number.
+
+The UI is built on a small design system — CSS-token
 theming, a shared accessible modal, Lucide icons, and Fira Sans/Code — documented in
 [`design-system/akiron-seo/MASTER.md`](frontend/design-system/akiron-seo/MASTER.md).
 
@@ -247,11 +241,12 @@ simulated figure is never presented as a real one.
 | 4-Engine GEO citation tracking | ✅ Real | Real adapters for Perplexity, Gemini, OpenAI (ChatGPT), and Anthropic (Claude) with BYOK encryption |
 | Princeton GEO AI writer | ✅ Real | Generates high fact-density articles following Princeton GEO principles with Gemini/OpenAI/Claude fallback |
 | AI Robots.txt & LLMs.txt | ✅ Real | Generates AI bot policies (`MaxAiVisibility`, `SearchOnlyAi`, `BlockAiTraining`) and compliant `llms.txt` |
-| Background job runner | ✅ Real | `ScheduledKeywordWorker` hosted service executes due keyword rank checks and subscription sweeps |
+| Background job runner | ✅ Real | `ScheduledKeywordWorker` hosted service runs due keyword checks, queued jobs and subscription sweeps. In-process: queued jobs are lost on restart |
 | Domain ownership verification | ✅ Real | Meta-tag and DNS TXT, both verified live |
 | Audit score breakdown | ✅ Real | Computed by AngleSharp crawler and persisted, so the bars always sum to the overall score |
 | Executive HTML report | ✅ Real | Server-rendered, HTML-encoded; PDF is browser print |
 | Google Search Console analytics | ❌ Simulated | Computed from the audit score — **no Google API integration exists**. Badged in the UI. |
+| Keyword rank tracking | ❌ Simulated | Scheduling is real, but positions are derived from a hash of the domain and keyword. No SERP provider is connected. |
 | Competitor SERP gap analysis | ❌ Simulated | Returns a fixed keyword set. Badged in the UI. |
 | Billing / subscriptions | ❌ Missing | Manual B2B renewal only; automated payment provider not yet attached |
 | CI | ✅ Real | Warning-as-error backend build, Testcontainers tests, frontend lint/type-check/Vitest/build, and both Docker images |
@@ -269,7 +264,7 @@ The suite spins up a throwaway PostgreSQL 16 container via Testcontainers and ap
 real migrations, so unique indexes, foreign keys, transactions, and row locking behave
 exactly as in production. Docker must be running.
 
-The backend suite currently contains **32 PostgreSQL-backed tests** (100% pass rate):
+The backend suite currently contains **36 tests**:
 
 - `QuotaLedgerTests` — idempotency, limit enforcement, atomic commit, concurrent non-overdraw, double-refund prevention
 - `ScheduledKeywordWorkerTests` — background execution of due keywords, timestamp advance via Cronos, quota rejection
@@ -277,6 +272,7 @@ The backend suite currently contains **32 PostgreSQL-backed tests** (100% pass r
 - `WebCrawlerServiceTests` — AngleSharp HTML5 DOM parsing, multi-page internal link traversal, sitemap.xml discovery, missing alt tags
 - `PrincetonGeoAndRobotsTests` — Princeton GEO prompt structure, multi-provider fallback, AI robots.txt presets, and `llms.txt` generation
 - `TenantIsolationTests` — cross-tenant leakage, soft-delete filtering, partial unique index races
+- `TenantScopedWriteTests` — writes stay inside the caller's tenant
 - `ApiAuthenticationTests` — cookie flags, hash-only storage, refresh reuse detection, logout, live tenant/role revocation, validation, and rate limiting
 
 The frontend has Vitest/React Testing Library coverage (8 tests) for the credentialed API client,
